@@ -29,6 +29,10 @@
             <hr class="dropdown-divider">
           </li>
           <li>
+            <div>
+              @!themeToggle()
+            </div>
+            
             <form action="/logout" method="POST" class="d-inline">
               {{ csrfField() }}
               <button type="submit" class="dropdown-item text-danger">Deslogar</button>

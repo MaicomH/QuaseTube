@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 96" role="img" aria-label="QuaseTube">
+  <title>QuaseTube</title>
+  <rect x="6" y="10" width="76" height="76" rx="20" fill="none" stroke="#6b7280" stroke-width="3" stroke-dasharray="10 7" stroke-linecap="round" opacity="0.7"/>
+  <rect x="12" y="16" width="64" height="64" rx="16" fill="#0a0a0a"/>
+  <path d="M38 34 L38 62 L61 48 Z" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+  <text x="96" y="62" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="-1" fill="#0a0a0a">Quase<tspan fill="#6b7280">Tube</tspan></text>
+</svg>

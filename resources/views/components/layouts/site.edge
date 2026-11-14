@@ -1,22 +1,114 @@
+{{--
+Top-level app navigation. Add an entry here for every new area of your
+app, and it shows up in the navigation bar with its active state handled.
+--}}
 @let(pageTitle = $props.get('title'))
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="{{
+    request.plainCookie('app_theme', {
+      defaultValue: 'light',
+      encoded: false,
+    })
+  }}">
 
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{{ pageTitle ? `${pageTitle} - Meu Site` : 'Meu Site' }}</title>
+  <title>{{ pageTitle ? `${pageTitle} — QuaseTube` : 'QuaseTube — Vídeos' }}</title>
+
+  
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
-  @vite(['resources/js/app.js'])
+
+  
+  @vite(['resources/css/app.css', 'resources/js/app.js'])
+  @stack('dumper')
 </head>
 
 <body>
-  @!header()
 
-  <main class="container">{{{ await $slots.main() }}}</main>
+  
+  <header class="p-3 mb-3 border-bottom shadow-sm">
+    <div class="container">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
 
+        
+        <a href="{{ route('home') }}"
+          class="d-flex align-items-center gap-2 mb-2 mb-lg-0 me-lg-4 link-body-emphasis text-decoration-none fw-bold fs-5">
+          <img src="/quasetube-icon-preto.svg" alt="QuaseTube" width="30" height="30" />
+          QuaseTube
+        </a>
+
+        
+        <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+          <li><a href="{{ route('home') }}" class="nav-link px-2 link-secondary">Início</a></li>
+          <li><a href="{{ route('users.index')}}" class="nav-link px-2 link-body-emphasis">Usuários</a></li>
+          <li><a href="#" class="nav-link px-2 link-body-emphasis">Vídeos</a></li>
+        </ul>
+
+        
+        <form class="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3" role="search">
+          <input type="search" class="form-control" placeholder="Procurar..." aria-label="Procurar">
+        </form>
+
+        
+        <div class="dropdown text-end">
+          <a href="#" class="d-flex align-items-center gap-2 link-body-emphasis text-decoration-none dropdown-toggle"
+            data-bs-toggle="dropdown" aria-expanded="false">
+
+            
+            <div
+              class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold shadow-sm"
+              style="width: 38px; height: 38px; font-size: 13px;">
+              {{ auth.user?.initials ?? 'US' }}
+            </div>
+
+            
+            <span class="d-none d-md-inline small fw-semibold">
+              {{ auth.user?.fullName ? auth.user.fullName.split(' ')[0] : 'Conta' }}
+            </span>
+          </a>
+
+          <ul class="dropdown-menu text-small shadow">
+            <li><a class="dropdown-item" href="{{ route('estudio') }}">Estúdio</a></li>
+            <li><a class="dropdown-item" href="#">Configurações</a></li>
+            <li><a class="dropdown-item" href="#">Perfil</a></li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+
+            
+            <li class="px-3 py-1 d-flex align-items-center justify-content-between">
+              <span class="small text-muted">Tema:</span>
+              @!themeToggle()
+            </li>
+
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+
+            <!-- Botão de Logout -->
+            <li>
+              <form action="/logout" method="POST" class="d-inline">
+                {{ csrfField() }}
+                <button type="submit" class="dropdown-item text-danger">Deslogar</button>
+              </form>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  
+  <main class="container my-4">
+    {{{ await $slots.main() }}}
+  </main>
+
+  
+  @include('partials/flash_alerts')
+
+  
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
     crossorigin="anonymous"></script>
 </body>
 

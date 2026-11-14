@@ -11,6 +11,8 @@ import { middleware } from '#start/kernel'
 import { controllers } from '#generated/controllers'
 import router from '@adonisjs/core/services/router'
 
+
+
 router
   .group(() => {
     router.get('signup', [controllers.NewAccount, 'create'])
@@ -23,8 +25,16 @@ router
 
 router
   .group(() => {
-    router.on('/').render('pages/videos/index').as('home')
+    
+    router.get('/', [controllers.Videos, 'index']).as('home')
+    router.on('/estudio').render('pages/videos/estudio').as('estudio')
+    router.on('/videos').render('pages/videos/videos').as('videos')
+
+    
     router.on('/dashboard').render('pages/dashboard').as('dashboard')
+
+    router.get('/usuarios', [controllers.Users, 'index']).as('users.index')
+
     router.post('logout', [controllers.Session, 'destroy'])
   })
   .use(middleware.auth())

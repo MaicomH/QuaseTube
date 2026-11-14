@@ -1,0 +1,43 @@
+@layouts.site({ title: 'Lista de Usuários' })
+
+<div class="container my-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 fw-bold mb-0">Usuários Cadastrados</h1>
+  </div>
+
+  <div class="d-flex flex-column flex-md-row p-4 gap-4 py-md-5 align-items-center justify-content-center">
+    <div class="list-group w-100" style="max-width: 600px;">
+
+      @each(user in users)
+      <a href="#" class="list-group-item list-group-item-action d-flex gap-3 py-3 align-items-center"
+        aria-current="true">
+
+        
+        <div
+          class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center flex-shrink-0 fw-bold"
+          style="width: 40px; height: 40px; font-size: 14px;">
+          {{ user.initials }}
+        </div>
+
+        <div class="d-flex gap-2 w-100 justify-content-between align-items-center">
+          <div>
+            <h6 class="mb-0 fw-bold">
+              
+              @if(user.fullName)
+              @let(names = user.fullName.split(' '))
+              {{ names[0] }} {{ names.length > 1 ? names[names.length - 1] : '' }}
+              @else
+              Usuário
+              @end
+            </h6>
+          </div>
+          
+        </div>
+      </a>
+      @end
+
+    </div>
+  </div>
+</div>
+
+@end
