@@ -924,3 +924,10 @@ input {
     padding: 20px;
   }
 }
+.btn-detalhes[aria-expanded="true"] .txt-mais {
+  display: none;
+}
+
+.btn-detalhes[aria-expanded="false"] .txt-menos {
+  display: none;
+}

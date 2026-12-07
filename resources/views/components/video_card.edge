@@ -1,0 +1,50 @@
+@let(video = $props.get('video'))
+
+<div class="col">
+  <div class="card shadow-sm border-0">
+
+    <div class="ratio ratio-16x9 bg-dark position-relative video-container overflow-hidden rounded-top"
+      data-video-id="{{ video.youtubeId ?? '' }}" data-video-file="{{ video.fileUrl ?? '' }}" style="cursor: pointer;">
+
+      @if(video.thumbnailUrl)
+      <img src="{{ video.thumbnailUrl }}" alt="{{ video.title }}" loading="lazy" class="w-100 h-100 object-fit-cover" />
+      @elseif(video.fileUrl)
+      <video src="{{ video.fileUrl }}#t=0.5" preload="metadata" muted class="w-100 h-100 object-fit-cover"></video>
+      @end
+
+      <button
+        class="position-absolute top-50 start-50 translate-middle btn btn-danger rounded-circle d-flex align-items-center justify-content-center shadow"
+        style="width: 50px; height: 50px;" aria-label="Assistir vídeo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+          class="bi bi-play-fill text-white" viewBox="0 0 16 16">
+          <path
+            d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.693-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z" />
+        </svg>
+      </button>
+
+    </div>
+
+    <div class="card-body">
+      <h2 class="h6 card-title fw-bold text-body text-truncate">{{ video.title }}</h2>
+
+      <div class="d-flex align-items-center justify-content-between">
+        @if(video.channel)
+        <span class="badge bg-secondary-subtle text-secondary border">{{ video.channel }}</span>
+        @else
+        <span></span>
+        @end
+
+        <button type="button" class="btn btn-sm btn-outline-danger btn-detalhes" data-bs-toggle="collapse"
+          data-bs-target="#detalhes-{{ video.id }}" aria-expanded="false" aria-controls="detalhes-{{ video.id }}">
+          <span class="txt-mais">Detalhes</span>
+          <span class="txt-menos">Menos</span>
+        </button>
+      </div>
+
+      <div class="collapse" id="detalhes-{{ video.id }}">
+        <p class="card-text text-body-secondary small mt-3 mb-0">{{ video.description ?? 'Sem descrição.' }}</p>
+      </div>
+    </div>
+
+  </div>
+</div>

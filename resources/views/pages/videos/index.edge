@@ -3,66 +3,17 @@
 <div class="d-flex align-items-center justify-content-between mb-4">
   <div>
     <h1 class="h3 fw-bold mb-1">Vídeos em Destaque</h1>
-    <p class="text-body-secondary text-sm">Explore os últimos vídeos publicados na plataforma.</p>
+    <p class="text-body-secondary small mb-0">Explore os últimos vídeos publicados na plataforma.</p>
   </div>
+  <a href="{{ route('videos.index') }}" class="btn btn-sm btn-outline-danger">Ver todos</a>
 </div>
 
-
-<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 mb-5">
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 mb-5 align-items-start">
   @each(video in videos)
-  <div class="col">
-    <div class="card h-100 shadow-sm border-0">
-
-     
-      <div class="ratio ratio-16x9 bg-dark position-relative video-container overflow-hidden rounded-top"
-        data-video-id="{{ video.youtubeId }}" style="cursor: pointer;">
-
-        <img src="https://img.youtube.com/vi/{{ video.youtubeId }}/hqdefault.jpg" alt="{{ video.title }}"
-          class="w-100 h-100 object-fit-cover" />
-
-        <button
-          class="position-absolute top-50 start-50 translate-middle btn btn-danger rounded-circle d-flex align-items-center justify-content-center shadow"
-          style="width: 50px; height: 50px;" aria-label="Assistir vídeo">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
-            class="bi bi-play-fill text-white" viewBox="0 0 16 16">
-            <path
-              d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.693-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z" />
-          </svg>
-        </button>
-
-      </div>
-
-      
-      <div class="card-body d-flex flex-column">
-        <h2 class="h6 card-title fw-bold text-dark text-truncate">{{ video.title }}</h2>
-        <p class="card-text text-body-secondary small mb-3 flex-grow-1">{{ video.description }}</p>
-        <div class="d-flex align-items-center text-muted small">
-          <span class="badge bg-secondary-subtle text-secondary border">{{ video.channel }}</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
+  @!videoCard({ video })
+  @else
+  <p class="text-body-secondary">Nenhum vídeo publicado ainda.</p>
   @end
 </div>
-
-
-<script>
-  document.querySelectorAll('.video-container').forEach(container => {
-    container.addEventListener('click', function () {
-      const videoId = this.getAttribute('data-video-id');
-
-      const iframe = document.createElement('iframe');
-      iframe.setAttribute('src', `https://www.youtube.com/embed/${videoId}?autoplay=1`);
-      iframe.setAttribute('title', 'YouTube video player');
-      iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
-      iframe.setAttribute('allowfullscreen', '');
-      iframe.className = 'w-100 h-100 border-0';
-
-      this.innerHTML = '';
-      this.appendChild(iframe);
-    });
-  });
-</script>
 
 @end

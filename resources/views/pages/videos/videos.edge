@@ -1,3 +1,27 @@
-@layouts.site() 
- 
+@layouts.site({ title: 'Vídeos' })
+
+<div class="mb-4">
+  <h1 class="h3 fw-bold mb-1">Vídeos publicados</h1>
+  @if(q)
+  <p class="text-body-secondary small mb-0">
+    {{ videos.length }} resultado(s) para "{{ q }}" ·
+    <a href="{{ route('videos.index') }}">limpar busca</a>
+  </p>
+  @else
+  <p class="text-body-secondary small mb-0">Explore todos os vídeos publicados na plataforma.</p>
+  @end
+</div>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 mb-5 align-items-start">
+  @each(video in videos)
+  @!videoCard({ video })
+  @else
+  @if(q)
+  <p class="text-body-secondary">Nenhum vídeo encontrado para essa busca.</p>
+  @else
+  <p class="text-body-secondary">Nenhum vídeo publicado ainda.</p>
+  @end
+  @end
+</div>
+
 @end

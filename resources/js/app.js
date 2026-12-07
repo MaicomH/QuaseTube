@@ -33,3 +33,34 @@ Alpine.data('themeToggle', function () {
 })
 
 Alpine.start()
+
+// Toca o vídeo do card ao clicar (arquivo do PC ou YouTube)
+document.addEventListener('click', (evento) => {
+  const container = evento.target.closest('.video-container')
+  if (!container || container.dataset.tocando) return
+
+  const arquivo = container.dataset.videoFile
+  const videoId = container.dataset.videoId
+  let player
+
+  if (arquivo) {
+    player = document.createElement('video')
+    player.src = arquivo
+    player.controls = true
+    player.autoplay = true
+    player.className = 'w-100 h-100'
+  } else if (videoId) {
+    player = document.createElement('iframe')
+    player.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`
+    player.title = 'YouTube video player'
+    player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
+    player.allowFullscreen = true
+    player.className = 'w-100 h-100 border-0'
+  } else {
+    return
+  }
+
+  container.dataset.tocando = '1'
+  container.innerHTML = ''
+  container.appendChild(player)
+})

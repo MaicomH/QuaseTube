@@ -1,3 +1,297 @@
-@layouts.site() 
-  
+@layouts.site({ title: 'Estúdio' })
+
+<h1 class="h3 fw-bold mb-4">Estúdio</h1>
+
+<div class="row g-4 mb-5">
+
+  <div class="col-lg-7">
+    <form action="{{ route('estudio.store') }}" method="POST" enctype="multipart/form-data"
+      class="card card-body shadow-sm border-0">
+      {{ csrfField() }}
+      <h2 class="h5 fw-semibold mb-3">Publicar vídeo</h2>
+
+      <div class="mb-3">
+        <label for="title" class="form-label">Título</label>
+        <input type="text" id="title" name="title" class="form-control" minlength="3" maxlength="100" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label">Descrição</label>
+        <textarea id="description" name="description" class="form-control" rows="3" maxlength="2000"></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label for="channel" class="form-label">Canal (opcional)</label>
+        <input type="text" id="channel" name="channel" class="form-control" maxlength="60">
+      </div>
+
+      <div class="mb-3">
+        <span class="form-label d-block">Vídeo</span>
+
+        <label for="link" class="form-label small text-body-secondary">Link do YouTube</label>
+        <input type="url" id="link" name="link" class="form-control" placeholder="https://www.youtube.com/watch?v=...">
+
+        <div class="text-center text-body-secondary small my-2">ou</div>
+
+        <div id="dropzone" class="dropzone rounded-3 p-4 text-center border border-2 border-secondary-subtle"
+          tabindex="0" role="button">
+          <div class="fs-3">📁</div>
+          <div class="fw-semibold">Arraste um vídeo aqui</div>
+          <div class="small text-body-secondary">ou clique para escolher (MP4, WebM ou MOV)</div>
+          <div id="nome-arquivo" class="small mt-2"></div>
+        </div>
+        <input type="file" id="videoFile" name="videoFile" class="d-none" accept="video/mp4,video/webm,video/quicktime">
+      </div>
+
+      <div class="mb-4">
+        <label for="thumbnail" class="form-label">Thumbnail (opcional)</label>
+        <input type="file" id="thumbnail" name="thumbnail" class="form-control"
+          accept="image/jpeg,image/png,image/webp">
+      </div>
+
+      <div>
+        <button type="submit" class="btn btn-danger">Publicar</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card card-body shadow-sm border-0">
+      <h2 class="h5 fw-semibold mb-3">Prévia</h2>
+      <div id="preview-vazio" class="text-body-secondary small">Cole um link ou escolha um arquivo para ver a prévia.
+      </div>
+      <div id="preview-box" class="ratio ratio-16x9 d-none bg-dark rounded overflow-hidden">
+        <iframe id="preview-frame" class="d-none" title="Prévia do vídeo" allowfullscreen></iframe>
+        <video id="preview-video" class="d-none" controls></video>
+      </div>
+      <img id="preview-thumb" class="img-fluid rounded mt-3 d-none" alt="Thumbnail escolhida">
+    </div>
+  </div>
+
+</div>
+
+<h2 class="h5 fw-semibold mb-3">Meus vídeos</h2>
+
+<div class="list-group shadow-sm mb-5">
+  @each(video in videos)
+  <div class="list-group-item d-flex align-items-center gap-3">
+    @if(video.thumbnailUrl)
+    <img src="{{ video.thumbnailUrl }}" alt="{{ video.title }}" width="120" height="68"
+      class="rounded object-fit-cover">
+    @else
+    <div class="rounded bg-secondary-subtle d-flex align-items-center justify-content-center"
+      style="width: 120px; height: 68px;">🎬</div>
+    @end
+
+    <div class="flex-grow-1 text-truncate">
+      <div class="fw-semibold text-truncate">{{ video.title }}</div>
+      <div class="small text-body-secondary text-truncate">
+        {{ video.channel ?? 'Sem canal' }} · {{ video.videoPath ? 'Arquivo' : 'YouTube' }}
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal"
+      data-bs-target="#editar-{{ video.id }}" aria-label="Editar vídeo">✏️</button>
+
+    <form action="{{ route('estudio.destroy', { id: video.id }) }}" method="POST" class="form-remover">
+      {{ csrfField() }}
+      <button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Remover vídeo">✕</button>
+    </form>
+  </div>
+  @else
+  <div class="list-group-item text-body-secondary">Você ainda não publicou nenhum vídeo.</div>
+  @end
+</div>
+
+@each(video in videos)
+<div class="modal fade" id="editar-{{ video.id }}" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form action="{{ route('estudio.update', { id: video.id }) }}" method="POST" enctype="multipart/form-data"
+      class="modal-content">
+      {{ csrfField() }}
+      <div class="modal-header">
+        <h2 class="modal-title h5">Editar vídeo</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label" for="titulo-{{ video.id }}">Título</label>
+          <input type="text" id="titulo-{{ video.id }}" name="title" class="form-control" value="{{ video.title }}"
+            minlength="3" maxlength="100" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="desc-{{ video.id }}">Descrição</label>
+          <textarea id="desc-{{ video.id }}" name="description" class="form-control" rows="3"
+            maxlength="2000">{{ video.description ?? '' }}</textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="canal-{{ video.id }}">Canal</label>
+          <input type="text" id="canal-{{ video.id }}" name="channel" class="form-control"
+            value="{{ video.channel ?? '' }}" maxlength="60">
+        </div>
+        <div>
+          <label class="form-label" for="thumb-{{ video.id }}">Trocar thumbnail (opcional)</label>
+          <input type="file" id="thumb-{{ video.id }}" name="thumbnail" class="form-control"
+            accept="image/jpeg,image/png,image/webp">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="submit" class="btn btn-danger">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+@end
+
+<style>
+  .dropzone {
+    cursor: pointer;
+    border-style: dashed !important;
+    transition: background-color 0.15s;
+  }
+
+  .dropzone-ativa {
+    background-color: var(--bs-secondary-bg);
+    border-color: var(--bs-danger) !important;
+  }
+</style>
+
+<script>
+  function extrairId(link) {
+    try {
+      const url = new URL(link)
+      const host = url.hostname.replace('www.', '')
+      let id = null
+
+      if (host === 'youtu.be') {
+        id = url.pathname.slice(1)
+      } else if (host === 'youtube.com' || host === 'm.youtube.com') {
+        if (url.pathname === '/watch') {
+          id = url.searchParams.get('v')
+        } else {
+          const match = url.pathname.match(/^\/(embed|shorts)\/([\w-]{11})/)
+          id = match ? match[2] : null
+        }
+      }
+
+      return id && /^[\w-]{11}$/.test(id) ? id : null
+    } catch (erro) {
+      return null
+    }
+  }
+
+  const campoLink = document.getElementById('link')
+  const campoArquivo = document.getElementById('videoFile')
+  const campoThumb = document.getElementById('thumbnail')
+  const dropzone = document.getElementById('dropzone')
+  const nomeArquivo = document.getElementById('nome-arquivo')
+
+  const previewVazio = document.getElementById('preview-vazio')
+  const previewBox = document.getElementById('preview-box')
+  const previewFrame = document.getElementById('preview-frame')
+  const previewVideo = document.getElementById('preview-video')
+  const previewThumb = document.getElementById('preview-thumb')
+
+  function limparPreview(mensagem) {
+    previewFrame.src = ''
+    previewFrame.classList.add('d-none')
+    previewVideo.pause()
+    previewVideo.removeAttribute('src')
+    previewVideo.classList.add('d-none')
+    previewBox.classList.add('d-none')
+    previewVazio.classList.remove('d-none')
+    previewVazio.textContent = mensagem
+  }
+
+  function mostrarPreview(elemento) {
+    previewFrame.classList.add('d-none')
+    previewVideo.classList.add('d-none')
+    elemento.classList.remove('d-none')
+    previewBox.classList.remove('d-none')
+    previewVazio.classList.add('d-none')
+  }
+
+  campoLink.addEventListener('input', () => {
+    const texto = campoLink.value.trim()
+    if (texto) {
+      campoArquivo.value = ''
+      nomeArquivo.textContent = ''
+    }
+
+    const id = extrairId(texto)
+    if (id) {
+      previewFrame.src = 'https://www.youtube.com/embed/' + id
+      mostrarPreview(previewFrame)
+    } else if (texto) {
+      limparPreview('Esse link não parece ser de um vídeo do YouTube.')
+    } else {
+      limparPreview('Cole um link ou escolha um arquivo para ver a prévia.')
+    }
+  })
+
+  function aoEscolherArquivo() {
+    const arquivo = campoArquivo.files[0]
+    if (!arquivo) return
+
+    campoLink.value = ''
+    nomeArquivo.textContent = arquivo.name
+    previewVideo.src = URL.createObjectURL(arquivo)
+    mostrarPreview(previewVideo)
+  }
+
+  dropzone.addEventListener('click', () => campoArquivo.click())
+  dropzone.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Enter' || evento.key === ' ') campoArquivo.click()
+  })
+  campoArquivo.addEventListener('change', aoEscolherArquivo)
+
+  const eventosEntrada = ['dragenter', 'dragover']
+  eventosEntrada.forEach((nome) => {
+    dropzone.addEventListener(nome, (evento) => {
+      evento.preventDefault()
+      dropzone.classList.add('dropzone-ativa')
+    })
+  })
+
+  const eventosSaida = ['dragleave', 'drop']
+  eventosSaida.forEach((nome) => {
+    dropzone.addEventListener(nome, (evento) => {
+      evento.preventDefault()
+      dropzone.classList.remove('dropzone-ativa')
+    })
+  })
+
+  dropzone.addEventListener('drop', (evento) => {
+    const arquivo = evento.dataTransfer.files[0]
+    if (!arquivo) return
+
+    if (!arquivo.type.startsWith('video/')) {
+      nomeArquivo.textContent = 'Escolha um arquivo de vídeo.'
+      return
+    }
+
+    campoArquivo.files = evento.dataTransfer.files
+    aoEscolherArquivo()
+  })
+
+  campoThumb.addEventListener('change', () => {
+    const arquivo = campoThumb.files[0]
+    if (arquivo) {
+      previewThumb.src = URL.createObjectURL(arquivo)
+      previewThumb.classList.remove('d-none')
+    } else {
+      previewThumb.classList.add('d-none')
+    }
+  })
+
+  document.querySelectorAll('.form-remover').forEach((formulario) => {
+    formulario.addEventListener('submit', (evento) => {
+      if (!confirm('Remover este vídeo? Essa ação não pode ser desfeita.')) {
+        evento.preventDefault()
+      }
+    })
+  })
+</script>
+
 @end

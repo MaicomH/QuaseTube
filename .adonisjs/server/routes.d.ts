@@ -9,8 +9,13 @@ export type ScannedRoutes = {
     'session.create': { paramsTuple?: []; params?: {} }
     'session.store': { paramsTuple?: []; params?: {} }
     'home': { paramsTuple?: []; params?: {} }
+    'videos.index': { paramsTuple?: []; params?: {} }
     'estudio': { paramsTuple?: []; params?: {} }
-    'videos': { paramsTuple?: []; params?: {} }
+    'estudio.store': { paramsTuple?: []; params?: {} }
+    'estudio.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'estudio.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'perfil': { paramsTuple?: []; params?: {} }
+    'perfil.update': { paramsTuple?: []; params?: {} }
     'dashboard': { paramsTuple?: []; params?: {} }
     'users.index': { paramsTuple?: []; params?: {} }
     'session.destroy': { paramsTuple?: []; params?: {} }
@@ -19,8 +24,9 @@ export type ScannedRoutes = {
     'new_account.create': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
     'home': { paramsTuple?: []; params?: {} }
+    'videos.index': { paramsTuple?: []; params?: {} }
     'estudio': { paramsTuple?: []; params?: {} }
-    'videos': { paramsTuple?: []; params?: {} }
+    'perfil': { paramsTuple?: []; params?: {} }
     'dashboard': { paramsTuple?: []; params?: {} }
     'users.index': { paramsTuple?: []; params?: {} }
   }
@@ -28,14 +34,19 @@ export type ScannedRoutes = {
     'new_account.create': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
     'home': { paramsTuple?: []; params?: {} }
+    'videos.index': { paramsTuple?: []; params?: {} }
     'estudio': { paramsTuple?: []; params?: {} }
-    'videos': { paramsTuple?: []; params?: {} }
+    'perfil': { paramsTuple?: []; params?: {} }
     'dashboard': { paramsTuple?: []; params?: {} }
     'users.index': { paramsTuple?: []; params?: {} }
   }
   POST: {
     'new_account.store': { paramsTuple?: []; params?: {} }
     'session.store': { paramsTuple?: []; params?: {} }
+    'estudio.store': { paramsTuple?: []; params?: {} }
+    'estudio.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'estudio.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'perfil.update': { paramsTuple?: []; params?: {} }
     'session.destroy': { paramsTuple?: []; params?: {} }
   }
 }
